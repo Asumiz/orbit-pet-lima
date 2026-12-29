@@ -1,37 +1,176 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PET LIMA — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#1a1207;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#1a1207,#fb923c33)}h1{margin:6px 0;font-size:34px}.acc{color:#fb923c}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #fb923c;color:#fb923c;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#fb923c;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #fb923c55;border-radius:14px;cursor:pointer}.svc.sel{background:#fb923c;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#fb923c;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #fb923c;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#fb923c;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#fb923c;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PET LIMA · Jandira — Seu pet sempre bem cuidado</title>
+<meta name="description" content="PET LIMA Jandira: banho e tosa, ração, acessórios e coleiras. Clube de fidelidade e lembrete de retorno pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101410;--paper:#f4f1e6;--lime:#b7e33c;--lime2:#7fb51f;--mut:#5c665c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui;background:var(--paper);color:var(--ink)}
+img{max-width:100%;display:block}a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:#101410f2;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(8px)}
+.logo{font-family:Fraunces,serif;font-weight:900;font-size:26px;letter-spacing:.5px}.logo b{color:var(--lime)}
+.top nav{display:flex;gap:18px;font-size:14px}.top nav a{text-decoration:none;opacity:.85}
+.wbtn{background:#25d366;color:#062b16!important;font-weight:800;padding:10px 16px;border-radius:99px;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:88vh}
+.hero-l{padding:9vh 6vw;display:flex;flex-direction:column;justify-content:center}
+.kick{letter-spacing:.28em;font-size:12px;font-weight:800;color:var(--lime2);text-transform:uppercase}
+h1{font-family:Fraunces,serif;font-size:clamp(44px,6.5vw,84px);line-height:.98;margin:16px 0}h1 em{color:var(--lime2)}
+.lead{font-size:19px;color:var(--mut);max-width:520px;line-height:1.6}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;cursor:pointer;font:inherit;font-weight:800;padding:16px 24px;border-radius:99px;text-decoration:none}
+.btn-lime{background:var(--lime);color:#16240a}.btn-dark{background:var(--ink);color:#fff}
+.stats{display:flex;gap:34px;margin-top:42px}.stats b{font-family:Fraunces,serif;font-size:30px;display:block}.stats span{font-size:13px;color:var(--mut)}
+.hero-r{position:relative}.hero-r img{width:100%;height:100%;object-fit:cover}
+.float{position:absolute;left:-40px;bottom:36px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 24px 50px #0003;max-width:300px}
+.float b{font-family:Fraunces,serif;font-size:19px}.float p{margin:6px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
+.cap{position:absolute;right:12px;bottom:10px;background:#000a;color:#fff;font-size:11px;padding:4px 9px;border-radius:99px}
+section{padding:84px 6vw}.sec-h{font-family:Fraunces,serif;font-size:clamp(32px,4.5vw,52px);margin:10px 0 8px}.sec-p{color:var(--mut);max-width:640px;line-height:1.65}
+.dark{background:var(--ink);color:#f2f4ea}.dark .sec-p{color:#aeb8a8}
+/* fidelidade */
+.club{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.card-loyal{background:linear-gradient(135deg,#1c2616,#101410);border:1px solid #b7e33c55;border-radius:26px;padding:28px;color:#fff;box-shadow:0 30px 60px #0006}
+.card-loyal .row{display:flex;justify-content:space-between;align-items:center}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0}
+.stamp{aspect-ratio:1;border:2px dashed #ffffff44;border-radius:50%;display:grid;place-items:center;color:#ffffff55;font-weight:800;transition:.3s}
+.stamp.on{background:var(--lime);border:2px solid var(--lime);color:#16240a;transform:scale(1.06)}
+.bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);width:60%;transition:.4s}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #0002;font:inherit;background:#fff;margin:6px 0 14px}
+label{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}.chip{border:1.5px solid #0003;background:#fff;padding:10px 16px;border-radius:99px;cursor:pointer;font:inherit;font-weight:700}.chip.on{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.phone{background:#0b141a;border-radius:30px;padding:16px;max-width:380px;margin:auto;box-shadow:0 30px 60px #0005}
+.phone .hd{color:#fff;font-weight:800;padding:6px 8px 14px;display:flex;gap:10px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#16240a;font-family:Fraunces,serif}
+.chat{background:#e7dfd3;border-radius:18px;padding:16px;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:14.5px;line-height:1.55;max-width:92%;box-shadow:0 1px 2px #0002}
+.bub.me{background:#d9fdd3;align-self:flex-end;border-radius:14px 4px 14px 14px}.bub small{display:block;text-align:right;color:#888;margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.svc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #0001}.svc img{height:210px;width:100%;object-fit:cover}
+.svc div{padding:20px}.svc h3{font-family:Fraunces,serif;font-size:23px;margin:0 0 8px}.svc p{color:var(--mut);line-height:1.6;font-size:15px}
+.price{font-weight:800;color:var(--lime2)}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.slot{padding:13px;border:1.5px solid #0002;background:#fff;border-radius:14px;cursor:pointer;font:inherit;font-weight:700}.slot.on{background:var(--lime);border-color:var(--lime)}.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.panel{background:#fff;border-radius:24px;padding:26px;box-shadow:0 18px 44px #0002;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.kpi{background:var(--paper);border-radius:16px;padding:18px}.kpi b{font-family:Fraunces,serif;font-size:28px;display:block}.kpi span{font-size:13px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}.bars i{flex:1;background:linear-gradient(var(--lime),var(--lime2));border-radius:10px 10px 0 0;position:relative}.bars i::after{content:attr(data-d);position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{padding:12px 8px;border-bottom:1px solid #0001;text-align:left}
+.pill{background:#b7e33c33;color:#4c6b0e;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px}.pill.warn{background:#f59e0b33;color:#92580a}
+.tag{display:inline-block;background:#f59e0b;color:#231600;font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px}
+footer{background:var(--ink);color:#cdd6c6;padding:54px 6vw;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:15px 22px;border-radius:99px;font-weight:700;transition:.35s;z-index:50;box-shadow:0 18px 40px #0005}.toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.hero,.club,.agenda{grid-template-columns:1fr}.hero-r{min-height:420px}.float{left:16px}.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.top nav{display:none}section{padding:60px 6vw}}
 </style></head><body>
-<header><div style="font-size:52px">🐾</div><span class="badge">Protótipo Orbit · Agendamento banho/tosa + lembrete de retorno</span><h1>PET LIMA</h1><p class="sub">Jandira<br> · WhatsApp 11 96282-8116</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
-<main>
-<section id="cliente"><div class="card"><h2>Agendar banho/tosa</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para PET LIMA. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Banho", "Tosa", "Hidratação", "Corte de unhas"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da PET LIMA 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da PET LIMA. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<header class="top"><div class="logo">PET <b>LIMA</b></div>
+<nav><a href="#clube">Clube de fidelidade</a><a href="#servicos">Serviços</a><a href="#agenda">Agenda</a><a href="#dono">Painel do dono</a></nav>
+<a class="wbtn" href="https://wa.me/5511962828116?text=Oi!%20Quero%20agendar%20o%20banho%20do%20meu%20pet" target="_blank" rel="noopener">WhatsApp · 11 96282-8116</a></header>
+
+<div class="hero">
+ <div class="hero-l"><div class="kick">Jandira · Banho &amp; Tosa</div>
+ <h1>Seu pet sempre <em>bem cuidado.</em></h1>
+ <p class="lead">Banho e tosa com carinho, ração, acessórios e coleiras — e um clube de fidelidade que lembra você na hora certa de voltar. Sem esquecer, sem pelo embolado.</p>
+ <div class="ctas"><a class="btn btn-lime" href="#clube">Entrar no clube</a><a class="btn btn-dark" href="#agenda">Agendar banho</a></div>
+ <div class="stats"><div><b>10º</b><span>banho grátis no clube</span></div><div><b>15 dias</b><span>lembrete de retorno</span></div><div><b>Jandira</b><span>atendimento local</span></div></div></div>
+ <div class="hero-r"><img src="https://images.pexels.com/photos/6131568/pexels-photo-6131568.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tosadora cuidando de um cachorro em salão pet (foto ilustrativa)">
+ <div class="float"><b>Clube PET LIMA</b><p>Cada banho vira um carimbo. No décimo, o banho é por nossa conta — e a gente avisa antes do pelo pedir socorro.</p></div>
+ <span class="cap">Foto ilustrativa · Pexels</span></div>
+</div>
+
+<section class="dark" id="clube"><div class="kick">O foco · Fidelidade + retorno</div>
+<h2 class="sec-h">Quem volta, ganha. Quem esquece, a gente lembra.</h2>
+<p class="sec-p">Teste agora: registre banhos no cartão, escolha o intervalo ideal do seu pet e veja a mensagem de lembrete que chegaria no WhatsApp dele — automática, no dia certo.</p>
+<div class="club" style="margin-top:40px">
+ <div>
+  <div class="card-loyal"><div class="row"><div><div class="logo">PET <b>LIMA</b></div><small>Cartão fidelidade · <span id="petNameOut">Thor</span></small></div><span class="pill" id="tier">Cliente fiel</span></div>
+  <div class="stamps" id="stamps"></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <p id="loyalMsg" style="margin:16px 0 0;color:#dbe7c8"></p></div>
+  <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+   <button class="btn btn-lime" id="addBath">Registrar banho de hoje</button>
+   <button class="btn" id="resetCard" style="background:#ffffff1a;color:#fff">Reiniciar cartão</button></div>
+  <div style="margin-top:34px">
+   <label for="petName">Nome do pet</label><input id="petName" value="Thor" maxlength="24">
+   <label>Intervalo ideal de retorno</label>
+   <div class="chips" id="intervals"><button class="chip" data-d="7">7 dias</button><button class="chip on" data-d="15">15 dias</button><button class="chip" data-d="21">21 dias</button><button class="chip" data-d="30">30 dias</button></div>
+   <label for="lastBath">Data do último banho</label><input type="date" id="lastBath">
+   <button class="btn btn-lime" id="calcReturn" style="width:100%">Calcular próximo retorno e gerar lembrete</button>
+   <p id="returnOut" style="color:#dbe7c8;line-height:1.6"></p>
+  </div>
+ </div>
+ <div><div class="phone"><div class="hd"><span class="avatar">L</span><span>PET LIMA<br><small style="opacity:.7;font-weight:400">online · responde rápido</small></span></div>
+ <div class="chat" id="chat">
+  <div class="bub">Oi! Aqui é da <b>PET LIMA</b>, de Jandira. O banho do Thor ficou pronto — ele saiu cheiroso e com bandana nova.<small>hoje</small></div>
+  <div class="bub">Você já tem <b id="chatStamps">6 de 10</b> carimbos no clube. Faltam 4 banhos pro banho grátis.<small>hoje</small></div>
+  <div class="bub me">Que ótimo! Quando devo voltar?<small>hoje ✓✓</small></div>
+ </div></div>
+ <p style="text-align:center;color:#aeb8a8;font-size:13px">Conversa simulada · o lembrete real iria pelo WhatsApp 11 96282-8116</p></div>
+</div></section>
+
+<section id="servicos"><div class="kick">Serviços reais da casa</div><h2 class="sec-h">Banho, tosa e tudo pro seu pet</h2>
+<p class="sec-p">O que a PET LIMA já oferece hoje, organizado pra você pedir em dois toques.</p>
+<div class="grid3">
+ <article class="svc"><img src="https://images.pexels.com/photos/485294/pexels-photo-485294.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Cachorrinho no banho com espuma (foto ilustrativa)"><div><h3>Banho &amp; Tosa</h3><p>Banho completo, tosa higiênica e na tesoura, corte de unhas e aquele perfume que dura. Cada visita carimba seu cartão do clube.</p><span class="price">Agende pelo WhatsApp</span></div></article>
+ <article class="svc"><img src="https://images.pexels.com/photos/6131541/pexels-photo-6131541.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Profissional de avental tosando cachorro (foto ilustrativa)"><div><h3>Tosa especializada</h3><p>Tosa por raça e por estilo, com acabamento caprichado pra foto do depois. Gato também é bem-vindo aqui.</p><span class="price">Consulte horários</span></div></article>
+ <article class="svc"><img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Dois filhotes de golden retriever (foto ilustrativa)"><div><h3>Ração, acessórios &amp; coleiras</h3><p>Ração pro dia a dia, coleiras, guias e acessórios pra sair do banho já equipado. Peça junto e retire na visita.</p><span class="price">Peça no WhatsApp</span></div></article>
+</div><p style="color:var(--mut);font-size:13px;margin-top:16px">Fotos ilustrativas do segmento (Pexels) — na versão final entram as fotos reais da loja e dos clientes.</p></section>
+
+<section id="agenda" style="background:#ece7d6"><div class="kick">Agenda · secundário, sem complicar</div>
+<h2 class="sec-h">Escolha o horário, a gente confirma</h2>
+<div class="agenda" style="margin-top:34px">
+ <div><label>Serviço</label><div class="chips" id="svcChips">
+  <button class="chip on">Banho</button><button class="chip">Banho + tosa</button><button class="chip">Só tosa</button><button class="chip">Banho gato</button></div>
+ <label>Horários de amanhã</label><div class="slots" id="slots"></div></div>
+ <div class="panel"><h3 style="font-family:Fraunces,serif;font-size:24px;margin-top:0">Resumo do agendamento</h3>
+ <p id="summary" style="color:var(--mut);line-height:1.7">Selecione um horário para ver o resumo.</p>
+ <a class="btn btn-lime" id="waBook" style="display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/5511962828116">Confirmar no WhatsApp</a>
+ <p style="font-size:13px;color:var(--mut)">O botão monta a mensagem pronta pro número real da loja: 11 96282-8116.</p></div>
+</div></section>
+
+<section class="dark" id="dono"><span class="tag">Painel do dono · dados fictícios de demonstração</span>
+<h2 class="sec-h">O que o dono enxerga todo dia</h2>
+<p class="sec-p">Retornos previstos, clientes sumidos e carimbos do clube — a loja para de depender da memória e do caderninho.</p>
+<div class="panel" style="margin-top:34px">
+ <div class="kpis"><div class="kpi"><b>38</b><span>banhos esta semana</span></div><div class="kpi"><b>12</b><span>retornos previstos</span></div><div class="kpi"><b>5</b><span>clientes p/ reativar</span></div><div class="kpi"><b>4</b><span>banhos grátis no mês</span></div></div>
+ <b>Banhos por dia (semana fictícia)</b>
+ <div class="bars" style="margin-bottom:34px"><i data-d="seg" style="height:45%"></i><i data-d="ter" style="height:58%"></i><i data-d="qua" style="height:52%"></i><i data-d="qui" style="height:70%"></i><i data-d="sex" style="height:88%"></i><i data-d="sáb" style="height:100%"></i></div>
+ <table><tr><th>Pet</th><th>Último banho</th><th>Carimbos</th><th>Situação</th></tr>
+ <tr><td>Thor · Golden</td><td>há 13 dias</td><td>6/10</td><td><span class="pill">lembrete amanhã</span></td></tr>
+ <tr><td>Mel · Shih-tzu</td><td>há 22 dias</td><td>9/10</td><td><span class="pill warn">atrasada · chamar</span></td></tr>
+ <tr><td>Bidu · SRD</td><td>há 4 dias</td><td>3/10</td><td><span class="pill">em dia</span></td></tr>
+ <tr><td>Luna · Gata</td><td>há 31 dias</td><td>7/10</td><td><span class="pill warn">reativar</span></td></tr></table>
+</div></section>
+
+<footer><div><div class="logo">PET <b>LIMA</b></div><p>Jandira · SP<br>Seu pet sempre bem cuidado.</p></div>
+<div><b>Contato</b><p>WhatsApp 11 96282-8116<br>Banho &amp; tosa · Ração · Acessórios e coleiras</p></div>
+<div><b>Protótipo Orbit</b><p>Demonstração interativa.<br>Números do painel são fictícios.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stamps=6,interval=15,svc='Banho',slot=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function renderStamps(){
+ $('#stamps').innerHTML=Array.from({length:10},(_,i)=>`<div class="stamp ${i<stamps?'on':''}">${i===9?'GRÁTIS':i+1}</div>`).join('');
+ $('#barFill').style.width=(stamps*10)+'%';
+ $('#chatStamps').textContent=stamps+' de 10';
+ $('#tier').textContent=stamps>=9?'Quase lá':stamps>=5?'Cliente fiel':'Novo no clube';
+ $('#loyalMsg').textContent=stamps>=10?'Cartão completo: o próximo banho é grátis. O cartão reinicia sozinho depois do resgate.':`Faltam ${10-stamps} ${10-stamps===1?'banho':'banhos'} para o banho grátis do ${$('#petName').value||'seu pet'}.`;
+}
+$('#addBath').onclick=()=>{if(stamps>=10){stamps=0;toast('Banho grátis resgatado. Novo cartão iniciado.')}else{stamps++;toast(stamps===10?'Décimo carimbo: banho grátis liberado!':'Carimbo registrado no clube.')}renderStamps()};
+$('#resetCard').onclick=()=>{stamps=0;renderStamps();toast('Cartão reiniciado para a demonstração.')};
+$('#petName').oninput=e=>{$('#petNameOut').textContent=e.target.value||'Seu pet';renderStamps()};
+$('#intervals').onclick=e=>{if(!e.target.dataset.d)return;$$('#intervals .chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');interval=+e.target.dataset.d};
+const today=new Date();$('#lastBath').value=today.toISOString().slice(0,10);
+$('#calcReturn').onclick=()=>{
+ const base=new Date($('#lastBath').value+'T12:00:00');if(isNaN(base)){toast('Escolha a data do último banho.');return}
+ const next=new Date(base);next.setDate(next.getDate()+interval);
+ const fmt=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+ const pet=$('#petName').value||'seu pet';
+ $('#returnOut').innerHTML=`Próximo retorno ideal do <b>${pet}</b>: <b>${fmt(next)}</b> (${interval} dias após o último banho). O lembrete sai 2 dias antes, direto no WhatsApp.`;
+ const bub=document.createElement('div');bub.className='bub';
+ bub.innerHTML=`Oi! Já faz quase ${interval} dias do último banho do <b>${pet}</b>. Que tal garantir o horário de <b>${fmt(next)}</b>? Você tem ${stamps}/10 carimbos — tá chegando no banho grátis. Responde aqui que eu reservo.<small>lembrete automático · simulado</small>`;
+ $('#chat').appendChild(bub);bub.scrollIntoView({behavior:'smooth',block:'center'});toast('Lembrete de retorno gerado na conversa simulada.');
+};
+$('#svcChips').onclick=e=>{if(e.target.tagName!=='BUTTON')return;$$('#svcChips .chip').forEach(c=>c.classList.remove('on'));e.target.classList.add('on');svc=e.target.textContent;summary()};
+const times=['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];
+$('#slots').innerHTML=times.map((t,i)=>`<button class="slot" ${i===1||i===5?'disabled':''} data-t="${t}">${t}</button>`).join('');
+$('#slots').onclick=e=>{if(!e.target.dataset.t)return;$$('.slot').forEach(s=>s.classList.remove('on'));e.target.classList.add('on');slot=e.target.dataset.t;summary()};
+function summary(){if(!slot)return;const pet=$('#petName').value||'meu pet';
+ $('#summary').innerHTML=`<b>${svc}</b> para <b>${pet}</b>, amanhã às <b>${slot}</b>.<br>Esse horário também carimba o cartão fidelidade.`;
+ $('#waBook').href='https://wa.me/5511962828116?text='+encodeURIComponent(`Oi, PET LIMA! Quero agendar ${svc.toLowerCase()} pro ${pet} amanhã às ${slot}. Pode confirmar?`);}
+renderStamps();
 </script></body></html>
